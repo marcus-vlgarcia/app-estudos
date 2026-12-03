@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agenda pessoal de estudos, sessão de foco e portfólio.">
+  <meta name="theme-color" content="#4836bd" id="theme-color">
+  <meta name="apple-mobile-web-app-title" content="Plano Intensivo de IA">
+  <title>Plano Intensivo de IA</title>
+  <link rel="icon" href="/icone-plano-48.png?v=mono" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=mono" sizes="180x180">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <script>
+    try {
+      document.documentElement.dataset.accent = localStorage.getItem('plano-intensivo-destaque') || 'roxo';
+      document.documentElement.dataset.tone = localStorage.getItem('plano-intensivo-tom') || 'padrao';
+      if (localStorage.getItem('plano-intensivo-tema') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.getElementById('theme-color').content = '#191724';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./style.css?v=9">
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="#dia" class="brand"><img class="logo" src="/icone-plano-48.png?v=mono" width="40" height="40" alt=""><span>Plano de Estudos<small>IA & desenvolvimento</small></span></a>
+    <nav aria-label="Seções" id="nav">
+      <a href="#dia"><span aria-hidden="true">◉</span>Meu dia</a>
+      <a href="#agenda"><span aria-hidden="true">▦</span>Cronograma</a>
+      <a href="#cursos"><span aria-hidden="true">▤</span>Trilhas e cursos</a>
+      <a href="#fiap"><span aria-hidden="true">▧</span>Faculdade FIAP</a>
+      <a href="#projetos"><span aria-hidden="true">◇</span>Projetos</a>
+      <a href="#radar"><span aria-hidden="true">◎</span>Radar de IA</a>
+      <a href="#novidades"><span aria-hidden="true">◫</span>Novidades de IA</a>
+      <a href="#dados"><span aria-hidden="true">⛁</span>Dados e backup</a>
+    </nav>
+    <div class="sidebar-foot"><span></span> Dados neste dispositivo</div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button id="menu" class="secondary mobile" aria-controls="nav" aria-expanded="false">Menu</button>
+      <form id="search-form" role="search"><span aria-hidden="true">⌕</span><input type="search" id="search" aria-label="Pesquisar no plano" placeholder="Pesquisar no plano"><kbd aria-hidden="true">/</kbd></form>
+      <button id="mini-timer" class="secondary" hidden></button>
+      <span class="topdate" id="topdate"></span>
+      <div class="appearance">
+        <button id="theme-toggle" class="secondary" type="button" aria-pressed="false" hidden>
+          <span id="theme-icon" aria-hidden="true">☾</span> Tema escuro
+        </button>
+        <label class="accent-control" id="accent-control" hidden>
+          <span><i aria-hidden="true"></i> Cor de destaque</span>
+          <select id="accent-select">
+            <option value="roxo">Roxo</option>
+            <option value="azul">Azul</option>
+            <option value="verde">Verde</option>
+            <option value="rosa">Rosa</option>
+            <option value="laranja">Laranja</option>
+            <option value="turquesa">Turquesa</option>
+            <option value="indigo">Índigo</option>
+            <option value="vinho">Vinho</option>
+            <option value="dourado">Dourado</option>
+            <option value="grafite">Grafite</option>
+          </select>
+        </label>
+        <label class="accent-control" id="tone-control" hidden>
+          <span>Tom</span>
+          <select id="tone-select">
+            <option value="suave">Suave</option>
+            <option value="padrao" selected>Padrão</option>
+            <option value="profundo">Profundo</option>
+          </select>
+        </label>
+      </div>
+    </header>
+    <main id="app" aria-busy="true"><p>Carregando seu plano…</p></main>
+  </div>
+  <dialog id="editor" aria-labelledby="dialog-title"><form id="editor-form"></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js?v=9"></script>
+</body>
+</html>
